@@ -1,254 +1,311 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ordem, Orçamento e Estoque — Sistema para Oficinas e Serviços</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e284a">
+  <meta name="description" content="WorkFlow: organize clientes, equipamentos, orçamentos, ordens de serviço e estoque em uma plataforma de gestão para empresas de serviços.">
+  <meta property="og:title" content="WorkFlow — Gestão de serviços, de ponta a ponta">
+  <meta property="og:description" content="Menos tarefas manuais, mais controle sobre seus serviços. Conheça a plataforma WorkFlow.">
+  <title>WorkFlow — Gestão de serviços, de ponta a ponta</title>
+  <link rel="icon" type="image/png" href="assets/workflow-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <header class="navbar">
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+  <header class="navbar" id="inicio">
     <div class="container nav-content">
-      <a href="#" class="logo">FluxoOS</a>
-      <nav class="nav-links">
-        <a href="#problemas">Dores</a>
+      <a class="brand" href="#inicio" aria-label="WorkFlow — início">
+        <img src="assets/workflow-logo.webp" alt="WorkFlow" width="1375" height="300">
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="menu-navegacao" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="nav-links" id="menu-navegacao" aria-label="Navegação principal">
+        <a href="#solucoes">Soluções</a>
         <a href="#funcionalidades">Funcionalidades</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#planos">Planos</a>
+        <a href="#produto">Preços</a>
+        <a href="#perguntas">Dúvidas</a>
+        <a class="btn btn-outline mobile-login" data-acesso-painel hidden data-link-painel>Entrar no sistema</a>
+        <a class="btn btn-primary mobile-contact" href="#contato">Solicitar demonstração</a>
       </nav>
       <div class="nav-actions">
-        <a href="#planos" class="btn btn-outline">Entrar</a>
-        <a href="#teste-gratis" class="btn btn-primary">Testar 7 dias grátis</a>
+        <a class="login-link" data-acesso-painel hidden data-link-painel>Entrar <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="#contato">Solicitar demonstração</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
+  <main id="conteudo">
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-text">
-          <span class="badge">Gestão simples para oficinas, assistências e serviços</span>
-          <h1>Chega de caderno e papel perdido: controle orçamentos, ordens de serviço e estoque em um só lugar.</h1>
-          <p class="subtitle">
-            Envie orçamentos organizados no WhatsApp, dê baixa automática nas peças e deixe seu cliente acompanhar o andamento do serviço pelo celular — sem precisar ficar ligando para o balcão.
-          </p>
-          <div class="hero-cta">
-            <a href="#teste-gratis" class="btn btn-primary btn-lg">Começar teste grátis de 7 dias</a>
-            <a href="#funcionalidades" class="btn btn-ghost btn-lg">Ver funcionalidades</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> Para empresas que prestam serviços</p>
+          <h1>Do orçamento à entrega, <span>tudo sob controle.</span></h1>
+          <p class="intro">O WorkFlow conecta clientes, equipamentos, ordens de serviço e estoque em uma única plataforma. Organize sua operação e ofereça um atendimento mais profissional.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#contato">Quero conhecer o WorkFlow <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline btn-lg" href="#como-funciona">Ver como funciona</a>
           </div>
-          <p class="micro-copy">Sem fidelidade • Funciona no PC e no celular • Suporte direto no WhatsApp</p>
+          <ul class="hero-benefits">
+            <li>Sem instalar programas</li><li>Acesse pelo navegador</li><li>Cliente acompanha pelo link</li>
+          </ul>
         </div>
-
-        <div class="hero-card">
-          <div class="preview-header">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="preview-title">OS #1042 • Em execução</span>
+        <figure class="hero-visual">
+          <div class="hero-art">
+            <div class="app-preview" aria-label="Exemplo ilustrativo do painel de gestão do WorkFlow">
+              <aside class="app-sidebar">
+                <div class="app-brand"><img src="assets/workflow-icon.png" alt="" width="26" height="26"> WorkFlow</div>
+                <span class="app-nav-label">GESTÃO</span>
+                <div class="app-menu active">▦ &nbsp; Visão geral</div>
+                <div class="app-menu">▤ &nbsp; Ordens de serviço</div>
+                <div class="app-menu">♙ &nbsp; Clientes</div>
+                <div class="app-menu">▣ &nbsp; Equipamentos</div>
+                <div class="app-menu">▧ &nbsp; Estoque</div>
+                <div class="app-session"><span class="app-nav-label">EMPRESA CONECTADA</span><br>Oficina Exemplo</div>
+              </aside>
+              <div class="app-content">
+                <div class="app-top"><div><strong>Visão geral</strong><small>Acompanhe sua operação.</small></div><span class="app-action">+ Nova OS</span></div>
+                <div class="app-metrics">
+                  <div><small>OS abertas</small><strong>12</strong></div>
+                  <div><small>Aguardando aprovação</small><strong>3</strong></div>
+                  <div><small>Em andamento</small><strong>4</strong></div>
+                  <div><small>Prontas</small><strong>2</strong></div>
+                </div>
+                <div class="app-panel app-chart">
+                  <strong>Andamento dos serviços</strong>
+                  <div><span>Orçamento</span><i><b style="--bar:60%;--bar-color:#7398ee"></b></i><em>3</em></div>
+                  <div><span>Aprovado</span><i><b style="--bar:60%;--bar-color:#39ad9c"></b></i><em>3</em></div>
+                  <div><span>Em andamento</span><i><b style="--bar:80%;--bar-color:#edb454"></b></i><em>4</em></div>
+                  <div><span>Pronto</span><i><b style="--bar:40%;--bar-color:#9277ce"></b></i><em>2</em></div>
+                </div>
+                <div class="app-panel">
+                  <strong>Ordens recentes</strong>
+                  <table class="mini-table"><thead><tr><th>OS</th><th>Item / Serviço</th><th>Status</th><th>Valor</th></tr></thead>
+                  <tbody>
+                    <tr><td>#24</td><td>Revisão de equipamento</td><td><span class="pill pill-amber">Em andamento</span></td><td>R$ 280</td></tr>
+                    <tr><td>#23</td><td>Manutenção de notebook</td><td><span class="pill pill-green">Aprovado</span></td><td>R$ 350</td></tr>
+                    <tr><td>#22</td><td>Ajuste técnico</td><td><span class="pill pill-blue">Orçamento</span></td><td>R$ 140</td></tr>
+                  </tbody></table>
+                </div>
+              </div>
+            </div>
+            <div class="floating-card"><div class="floating-icon">✓</div><div><strong>Orçamento aprovado</strong><small>A aprovação já pode ser consultada na OS.</small></div></div>
           </div>
-          <div class="preview-body">
-            <div class="preview-row">
-              <strong>Cliente:</strong>
-              <span>Carlos Eduardo (Autoelétrica / Equipamento)</span>
-            </div>
-            <div class="preview-row">
-              <strong>Item:</strong>
-              <span>Alternador / Motor de partida</span>
-            </div>
-            <div class="preview-row">
-              <strong>Peças (estoque):</strong>
-              <span>Rolamento 6203 (1x) • Escovas (1x)</span>
-            </div>
-            <div class="preview-total">
-              <span>Total da OS</span>
-              <strong>R$ 240,00</strong>
-            </div>
-            <div class="preview-link-box">
-              <span>Link do cliente:</span>
-              <code>fluxoos.com.br/os/1042-x9a</code>
-            </div>
-          </div>
-        </div>
+          <figcaption>Representação ilustrativa do painel, com dados fictícios.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Problemas -->
-    <section id="problemas" class="section section-alt">
+    <div class="industry-band">
+      <div class="container industry-content">
+        <p>Feito para a rotina de</p>
+        <div><span>Oficinas</span><span>Assistências técnicas</span><span>Manutenção de equipamentos</span><span>Prestadores de serviços</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="solucoes">
       <div class="container">
-        <h2 class="section-title">Sua equipe perde mais tempo procurando informação ou fazendo o serviço?</h2>
-        <div class="cards-3">
-          <article class="card">
-            <h3>Orçamentos que não fecham</h3>
-            <p>Mandar preço solto em mensagem de WhatsApp passa pouca confiança e faz você esquecer quem ainda não respondeu.</p>
+        <div class="section-heading">
+          <h2>O serviço já dá trabalho.<br> A gestão não precisa dar.</h2>
+          <p>Quando cada informação fica em um lugar diferente, a empresa perde controle sobre a operação. O WorkFlow reúne essas etapas em um fluxo organizado.</p>
+        </div>
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="problem-label">Orçamentos espalhados</div>
+            <h3>Não perca o histórico dos seus atendimentos.</h3>
+            <p>Registre cada orçamento e acompanhe sua aprovação, sem precisar procurar informações em cadernos ou conversas antigas.</p>
+            <div class="solution-outcome"><span class="check">✓</span> Serviços organizados por cliente e OS</div>
           </article>
-          <article class="card">
-            <h3>Balcão travado no telefone</h3>
-            <p>Pare de interromper o trabalho toda hora para responder "já ficou pronto?". Cada OS gera um link para o cliente acompanhar.</p>
+          <article class="solution-card">
+            <div class="problem-label">Estoque difícil de controlar</div>
+            <h3>Saiba quais peças tem e quais precisa repor.</h3>
+            <p>Consulte os saldos, preços, entradas, saídas e alertas de estoque mínimo. As peças vinculadas à OS têm baixa automática nas etapas previstas.</p>
+            <div class="solution-outcome"><span class="check">✓</span> Menos divergências de estoque</div>
           </article>
-          <article class="card">
-            <h3>Peça sumindo do estoque</h3>
-            <p>Esqueceu de anotar uma peça usada no conserto e tomou prejuízo? Ao aprovar a OS, o sistema desconta do estoque automaticamente.</p>
+          <article class="solution-card">
+            <div class="problem-label">Cliente sem informação</div>
+            <h3>Informe o andamento sem interromper o trabalho.</h3>
+            <p>Compartilhe o link da ordem de serviço. O cliente pode consultar a situação e, quando disponível, aprovar ou recusar o orçamento.</p>
+            <div class="solution-outcome"><span class="check">✓</span> Atendimento mais transparente</div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Funcionalidades -->
-    <section id="funcionalidades" class="section">
+    <section class="section product-section" id="funcionalidades">
       <div class="container">
-        <h2 class="section-title">Tudo o que você precisa para rodar a operação sem complicação</h2>
-        <div class="cards-2">
-          <article class="feature-item">
-            <h3>Orçamento que vira OS em 1 clique</h3>
-            <p>Monte o orçamento com peças e mão de obra em segundos. Assim que o cliente aprova pelo link, vira Ordem de Serviço sem redigitar nada.</p>
-          </article>
-          <article class="feature-item">
-            <h3>Portal de andamento para o cliente</h3>
-            <p>Atualize o status (Orçamento, Aprovado, Em andamento, Pronto) e mande o link no WhatsApp. O cliente vê tudo no celular sem baixar app.</p>
-          </article>
-          <article class="feature-item">
-            <h3>Controle de estoque integrado</h3>
-            <p>Cadastre custo, venda, quantidade atual e estoque mínimo. Receba alertas visuais quando uma peça estiver acabando.</p>
-          </article>
-          <article class="feature-item">
-            <h3>Flexível para o seu atendimento</h3>
-            <p>Adapte a descrição do veículo, máquina, aparelho ou serviço ao que a sua empresa faz no dia a dia.</p>
-          </article>
+        <div class="section-heading centered">
+          <h2>Uma plataforma. Toda a operação conectada.</h2>
+          <p>Conheça os recursos disponíveis no WorkFlow e veja como eles se relacionam no seu dia a dia.</p>
         </div>
+        <div class="product-tabs" role="tablist" aria-label="Módulos do WorkFlow">
+          <button type="button" role="tab" id="tab-os" aria-selected="true" aria-controls="panel-os" data-module="os">Ordens de serviço</button>
+          <button type="button" role="tab" id="tab-clientes" aria-selected="false" aria-controls="panel-clientes" data-module="clientes" tabindex="-1">Clientes e equipamentos</button>
+          <button type="button" role="tab" id="tab-estoque" aria-selected="false" aria-controls="panel-estoque" data-module="estoque" tabindex="-1">Estoque</button>
+          <button type="button" role="tab" id="tab-acompanhamento" aria-selected="false" aria-controls="panel-acompanhamento" data-module="acompanhamento" tabindex="-1">Portal do cliente</button>
+        </div>
+        <article class="product-panel" id="panel-os" role="tabpanel" aria-labelledby="tab-os" tabindex="0">
+          <div class="product-copy">
+            <h3>Do orçamento ao serviço finalizado.</h3>
+            <p>Crie e acompanhe ordens de serviço, consulte detalhes e atualize cada etapa do atendimento.</p>
+            <ul class="feature-list"><li>Orçamentos com peças e mão de obra</li><li>Controle de status e aprovação</li><li>Relato do problema e detalhes da OS</li><li>Edição de orçamentos ativos e arquivamento</li></ul>
+            <a class="text-link" href="#contato">Conhecer na demonstração →</a>
+          </div>
+          <figure class="module-visual" data-module-media="os">
+            <div class="feature-preview">
+              <div class="preview-top"><div><small>ORDENS DE SERVIÇO</small><h4>Todos os atendimentos</h4></div><span class="app-action">+ Nova OS</span></div>
+              <table class="feature-table"><thead><tr><th>OS</th><th>Serviço</th><th>Status</th></tr></thead><tbody><tr><td>#24</td><td>Revisão de equipamento</td><td><span class="pill pill-amber">Em andamento</span></td></tr><tr><td>#23</td><td>Notebook</td><td><span class="pill pill-green">Aprovado</span></td></tr><tr><td>#22</td><td>Manutenção</td><td><span class="pill pill-blue">Orçamento</span></td></tr><tr><td>#21</td><td>Troca de componente</td><td><span class="pill pill-purple">Pronto</span></td></tr></tbody></table>
+            </div><figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </article>
+        <article class="product-panel" id="panel-clientes" role="tabpanel" aria-labelledby="tab-clientes" tabindex="0" hidden>
+          <div class="product-copy">
+            <h3>Conheça o histórico de cada atendimento.</h3>
+            <p>Reúna os dados dos clientes, cadastre seus equipamentos e localize serviços anteriores sem começar do zero.</p>
+            <ul class="feature-list"><li>Cadastro de clientes e dados de contato</li><li>Equipamentos com marca, modelo e identificador</li><li>Vínculo entre cliente, equipamento e OS</li><li>Histórico de serviços e pesquisa por ID</li></ul>
+            <a class="text-link" href="#contato">Conhecer na demonstração →</a>
+          </div>
+          <figure class="module-visual" data-module-media="clientes">
+            <div class="feature-preview">
+              <div class="preview-top"><div><small>CLIENTE #18</small><h4>Cliente Exemplo</h4></div><span class="pill pill-green">2 equipamentos</span></div>
+              <div class="example-block"><strong>Equipamentos cadastrados</strong><div class="example-line"><span><b>#12</b> Notebook IdeaPad</span><span>Histórico</span></div><div class="example-line"><span><b>#13</b> Computador desktop</span><span>Histórico</span></div></div>
+              <div class="example-block"><strong>Último atendimento</strong><div class="example-line"><span>OS #23 · Manutenção</span><span class="pill pill-green">Aprovado</span></div></div>
+            </div><figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </article>
+        <article class="product-panel" id="panel-estoque" role="tabpanel" aria-labelledby="tab-estoque" tabindex="0" hidden>
+          <div class="product-copy">
+            <h3>Controle as peças que movem sua operação.</h3>
+            <p>Tenha uma visão do saldo e do valor do estoque, com registro das entradas e saídas.</p>
+            <ul class="feature-list"><li>Preços de custo e venda, saldo e estoque mínimo</li><li>Baixa automática e devoluções vinculadas às OS</li><li>Histórico de movimentações com identificação de origem</li><li>Alertas de estoque baixo e indicadores de valor</li></ul>
+            <a class="text-link" href="#contato">Conhecer na demonstração →</a>
+          </div>
+          <figure class="module-visual" data-module-media="estoque">
+            <div class="feature-preview">
+              <div class="preview-top"><div><small>ESTOQUE</small><h4>Controle de peças</h4></div><span class="app-action">+ Nova peça</span></div>
+              <div class="feature-metrics"><div><small>Valor a custo</small><strong>R$ 2.450</strong></div><div><small>Valor potencial de venda</small><strong>R$ 4.180</strong></div></div>
+              <table class="feature-table"><thead><tr><th>Peça</th><th>Saldo</th><th>Situação</th></tr></thead><tbody><tr><td>Conector</td><td>18</td><td><span class="pill pill-green">OK</span></td></tr><tr><td>Rolamento</td><td>2</td><td><span class="pill pill-amber">Estoque baixo</span></td></tr><tr><td>Filtro</td><td>0</td><td><span class="pill pill-amber">Sem estoque</span></td></tr></tbody></table>
+            </div><figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </article>
+        <article class="product-panel" id="panel-acompanhamento" role="tabpanel" aria-labelledby="tab-acompanhamento" tabindex="0" hidden>
+          <div class="product-copy">
+            <h3>O cliente também fica por dentro.</h3>
+            <p>Compartilhe o link do atendimento pelo canal que você já utiliza. O cliente pode consultar a ordem de serviço pelo navegador do celular.</p>
+            <ul class="feature-list"><li>Link individual de acompanhamento da OS</li><li>Consulta dos detalhes e valores do orçamento</li><li>Aprovação ou recusa de orçamentos pelo link</li><li>Visualização do status atualizado</li></ul>
+            <a class="text-link" href="#contato">Conhecer na demonstração →</a>
+          </div>
+          <figure class="module-visual portal-visual" data-module-media="acompanhamento">
+            <div class="phone-preview">
+              <div class="phone-head"><img src="assets/workflow-icon.png" alt="" width="30" height="30"><strong>Seu atendimento</strong></div>
+              <p class="small-muted">Ordem de serviço #23</p><h4>Manutenção de notebook</h4>
+              <p class="phone-status"><span class="status-dot"></span> Em andamento</p>
+              <div class="phone-row"><span>Peças e serviço</span><strong>R$ 350,00</strong></div>
+              <div class="phone-row"><span>Orçamento</span><span class="pill pill-green">Aprovado</span></div>
+              <div class="phone-timeline"><span class="done">✓ Orçamento enviado</span><span class="done">✓ Aprovado</span><span class="current">● Em andamento</span><span>○ Pronto para entrega</span></div>
+            </div><figcaption>Exemplo ilustrativo</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
-    <!-- Como funciona -->
-    <section id="como-funciona" class="section section-alt">
+    <section class="section" id="como-funciona">
       <div class="container">
-        <h2 class="section-title">Simples de usar desde o primeiro dia</h2>
-        <div class="steps-3">
-          <div class="step">
-            <span class="step-num">1</span>
-            <h3>Cadastre o cliente e o item</h3>
-            <p>Abra o orçamento ou a OS em menos de 30 segundos com peças, valores e previsão.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">2</span>
-            <h3>Envie o link pelo WhatsApp</h3>
-            <p>O cliente confere os detalhes, aprova o serviço e acompanha o status sem ficar ligando.</p>
-          </div>
-          <div class="step">
-            <span class="step-num">3</span>
-            <h3>Finalize e atualize o estoque</h3>
-            <p>As peças usadas são controladas automaticamente e o histórico fica salvo para consultas futuras.</p>
-          </div>
+        <div class="section-heading centered"><h2>Do primeiro contato à entrega.</h2><p>Organize o atendimento em três momentos, sem trocar de sistema.</p></div>
+        <div class="steps-grid">
+          <article class="step"><span class="step-number">01</span><h3>Cadastre e monte o orçamento</h3><p>Vincule o cliente, equipamento, serviço e peças. Registre o problema e o valor da mão de obra.</p></article>
+          <article class="step"><span class="step-number">02</span><h3>Compartilhe e acompanhe</h3><p>Envie o link ao cliente, consulte a aprovação e acompanhe os status da ordem de serviço.</p></article>
+          <article class="step"><span class="step-number">03</span><h3>Execute e conclua o serviço</h3><p>Atualize o andamento, controle o estoque integrado e mantenha o histórico para futuros atendimentos.</p></article>
         </div>
+        <section class="demo-banner" id="demonstracao" aria-labelledby="demo-titulo">
+          <div><h3 id="demo-titulo">Quer ver como funciona na prática?</h3><p>Conheça os recursos do WorkFlow e converse com nossa equipe sobre o uso na sua empresa.</p></div>
+          <a href="#contato" class="btn btn-primary">Solicitar uma demonstração →</a>
+          <div class="video-wrap" id="video-wrap" hidden><video id="video-demonstracao" controls playsinline preload="metadata" aria-label="Vídeo de demonstração do WorkFlow"></video></div>
+          <div class="photo-gallery" id="photo-gallery" hidden></div>
+        </section>
       </div>
     </section>
 
-    <!-- Planos -->
-    <section id="planos" class="section">
+    <section class="section single-product" id="produto">
       <div class="container">
-        <h2 class="section-title">Planos claros para o tamanho da sua operação</h2>
-        <div class="pricing-2">
-          <article class="price-card">
-            <h3>Essencial</h3>
-            <p class="price">R$ 69<span>/mês</span></p>
-            <p class="price-desc">Ideal para quem quer organizar orçamentos e ordens de serviço.</p>
-            <ul class="price-list">
-              <li>Orçamentos e OS ilimitados</li>
-              <li>Link público de acompanhamento</li>
-              <li>Cadastro de clientes e histórico</li>
-              <li>Suporte direto no WhatsApp</li>
-            </ul>
-            <a href="#teste-gratis" class="btn btn-outline btn-block">Testar 7 dias grátis</a>
+        <div class="offer-intro">
+          <h2>Um único WorkFlow.<br>Duas formas de assinatura.</h2>
+          <p>Todos os recursos disponíveis, independentemente da periodicidade escolhida. Assine mensalmente ou economize com a contratação anual.</p>
+        </div>
+        <div class="pricing-grid">
+          <article class="offer-card pricing-card">
+            <div class="pricing-brand"><img src="assets/workflow-icon.png" width="42" height="42" alt=""><div><h3>WorkFlow mensal</h3><p>Pagamento mensal</p></div></div>
+            <p class="pricing-amount"><span>R$</span> 149,99 <small>/mês</small></p>
+            <p class="pricing-description">Acesso à mesma plataforma completa com contratação mensal.</p>
+            <a class="btn btn-primary btn-lg pricing-cta" href="#contato" data-plan="MENSAL">Contratar mensal →</a>
           </article>
-
-          <article class="price-card price-featured">
-            <span class="popular-tag">Mais escolhido</span>
-            <h3>Completo + Estoque</h3>
-            <p class="price">R$ 99<span>/mês</span></p>
-            <p class="price-desc">Para quem quer controlar peças, baixa automática e alertas de reposição.</p>
-            <ul class="price-list">
-              <li>Tudo do plano Essencial</li>
-              <li>Controle de estoque com baixa automática</li>
-              <li>Alertas de estoque mínimo</li>
-              <li>Registro completo de entradas e saídas</li>
-            </ul>
-            <a href="#teste-gratis" class="btn btn-primary btn-block">Testar 7 dias grátis</a>
+          <article class="offer-card pricing-card pricing-year">
+            <div class="pricing-brand"><img src="assets/workflow-icon.png" width="42" height="42" alt=""><div><h3>WorkFlow anual</h3><p>Pagamento anual</p></div></div>
+            <p class="pricing-amount"><span>R$</span> 1.499,99 <small>/ano</small></p>
+            <p class="pricing-description">Equivalente a aproximadamente R$ 125,00 por mês.</p>
+            <p class="pricing-saving">Economize R$ 299,89 em relação a 12 mensalidades.</p>
+            <a class="btn btn-primary btn-lg pricing-cta" href="#contato" data-plan="ANUAL">Contratar anual →</a>
           </article>
+        </div>
+        <div class="offer-included">
+          <h3>Incluído em ambas as assinaturas</h3>
+          <ul class="feature-list"><li>Clientes, equipamentos e histórico</li><li>Orçamentos e ordens de serviço</li><li>Controle e movimentação de estoque</li><li>Acompanhamento para o cliente</li><li>Atualizações da plataforma</li></ul>
+          <p class="offer-note">A solicitação de contratação será encaminhada à nossa equipe para orientação sobre o acesso.</p>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section class="section section-alt">
-      <div class="container faq-container">
-        <h2 class="section-title">Perguntas frequentes</h2>
+    <section class="section" id="perguntas">
+      <div class="container faq-grid">
+        <div class="section-heading"><h2>Perguntas frequentes</h2><p>Entenda como o WorkFlow pode se adaptar à rotina da sua empresa.</p><a class="text-link" href="#contato">Ainda está com dúvidas? Fale conosco →</a></div>
         <div class="faq-list">
-          <div class="faq-item">
-            <button class="faq-question" type="button">Preciso instalar algum programa no computador?</button>
-            <div class="faq-answer">
-              <p>Não. O sistema roda direto no navegador, tanto no computador quanto no celular ou tablet.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" type="button">Meu cliente precisa baixar aplicativo para ver o andamento?</button>
-            <div class="faq-answer">
-              <p>Não. Ele abre o link enviado pelo WhatsApp direto no navegador do celular, sem precisar criar senha.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" type="button">Posso começar com orçamento e depois virar Ordem de Serviço?</button>
-            <div class="faq-answer">
-              <p>Sim. Você registra o orçamento com peças e serviços e, quando o cliente aprova, o fluxo segue para OS.</p>
-            </div>
-          </div>
-          <div class="faq-item">
-            <button class="faq-question" type="button">Tem contrato de fidelidade?</button>
-            <div class="faq-answer">
-              <p>Não. Você pode testar gratuitamente por 7 dias e cancelar quando quiser sem multa.</p>
-            </div>
-          </div>
+          <details><summary>Preciso instalar algum programa?</summary><p>Não. O WorkFlow é acessado pelo navegador, com conexão à internet. Você pode usar no computador ou celular.</p></details>
+          <details><summary>Que tipos de empresas podem utilizar o sistema?</summary><p>O WorkFlow é voltado principalmente a oficinas, assistências técnicas, manutenção de equipamentos e outras empresas que trabalham com orçamentos e ordens de serviço.</p></details>
+          <details><summary>Meu cliente precisa criar uma conta?</summary><p>Não para acompanhar a OS. Basta abrir o link individual que sua empresa compartilhar para consultar o atendimento e, quando aplicável, aprovar ou recusar um orçamento.</p></details>
+          <details><summary>O estoque é integrado às ordens de serviço?</summary><p>Sim. As peças vinculadas à OS têm a quantidade atualizada conforme as etapas de baixa ou devolução. Também é possível registrar movimentações manuais e consultar o histórico.</p></details>
+          <details><summary>Meus dados ficam separados dos de outras empresas?</summary><p>Sim. Cada conta empresarial acessa seus próprios registros de clientes, equipamentos, estoque e ordens de serviço.</p></details>
+          <details><summary>Qual é a diferença entre assinatura mensal e anual?</summary><p>As duas opções oferecem acesso ao mesmo WorkFlow. A assinatura mensal custa R$ 149,99 por mês; a anual custa R$ 1.499,99 por ano, com economia de R$ 299,89 em relação a 12 mensalidades.</p></details>
+          <details><summary>Como contrato o WorkFlow?</summary><p>Escolha a periodicidade desejada e encaminhe a solicitação pelo WhatsApp. Nossa equipe vai orientar você sobre a contratação e o acesso.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- Formulário de Teste Grátis -->
-    <section id="teste-gratis" class="section cta-section">
-      <div class="container cta-box">
-        <div>
-          <h2>Solicite seu teste grátis de 7 dias</h2>
-          <p>Deixe seu contato para liberar seu acesso inicial ou falar direto com nossa equipe no WhatsApp.</p>
+    <section class="section contact-section" id="contato">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <h2>Vamos organizar sua empresa?</h2>
+          <p>Conte um pouco sobre o seu negócio. Nossa equipe vai ajudar você a conhecer o WorkFlow e entender como ele se encaixa na sua operação.</p>
+          <a class="btn btn-outline whatsapp-link" data-whatsapp-link href="https://wa.me/5555999005068" target="_blank" rel="noopener noreferrer">Conversar direto pelo WhatsApp ↗</a>
+          <p class="small-muted contact-location">Santa Rosa · Rio Grande do Sul</p>
         </div>
-
-        <!-- Substitua 5555999999999 pelo WhatsApp do Arthur com DDI + DDD + número -->
-        <form id="lead-form" class="lead-form" data-whatsapp="5555999005068">
-          <label>
-            Seu nome
-            <input type="text" name="nome" required placeholder="Ex: Marcos" />
-          </label>
-          <label>
-            Nome da empresa
-            <input type="text" name="empresa" required placeholder="Ex: Oficina / Assistência" />
-          </label>
-          <label>
-            WhatsApp
-            <input type="tel" name="whatsapp" required placeholder="Ex: (55) 99999-9999" />
-          </label>
-          <button type="submit" class="btn btn-primary btn-block btn-lg">Iniciar teste no WhatsApp</button>
+        <form class="lead-form" id="lead-form" data-whatsapp="5555999005068">
+          <h3>Solicitar demonstração ou contratação</h3>
+          <label for="lead-nome">Seu nome</label><input id="lead-nome" type="text" name="nome" autocomplete="name" maxlength="100" placeholder="Seu nome completo" required>
+          <label for="lead-empresa">Nome da empresa</label><input id="lead-empresa" type="text" name="empresa" autocomplete="organization" maxlength="150" placeholder="Sua empresa" required>
+          <label for="lead-whatsapp">Seu WhatsApp</label><input id="lead-whatsapp" type="tel" name="whatsapp" autocomplete="tel" maxlength="25" placeholder="(55) 99999-9999" required>
+          <label for="lead-plano">Seu interesse</label>
+          <select id="lead-plano" name="plano">
+            <option value="">Conhecer o sistema</option>
+            <option value="MENSAL">Assinatura mensal — R$ 149,99/mês</option>
+            <option value="ANUAL">Assinatura anual — R$ 1.499,99/ano</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-lg">Solicitar pelo WhatsApp <span aria-hidden="true">→</span></button>
+          <p class="form-note">Ao continuar, os dados preenchidos serão incluídos na mensagem que você enviará à nossa equipe pelo WhatsApp.</p>
+          <p id="form-feedback" role="status" hidden></p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer-content">
-      <div>
-        <strong>FluxoOS</strong>
-        <p>Orçamentos, ordens de serviço e controle de estoque em um só lugar • Santa Rosa - RS</p>
-      </div>
-      <p class="footer-copy">© <span id="ano-atual"></span> FluxoOS. Todos os direitos reservados.</p>
+    <div class="container footer-grid">
+      <div><a class="brand" href="#inicio"><img src="assets/workflow-logo.webp" alt="WorkFlow" width="1375" height="300"></a><p>Gestão para empresas de serviços.<br>Da organização ao atendimento.</p></div>
+      <nav aria-label="Links do rodapé"><a href="#funcionalidades">Funcionalidades</a><a href="#como-funciona">Como funciona</a><a href="#produto">Preços</a><a href="#perguntas">Perguntas frequentes</a><a href="#contato">Contato</a></nav>
+      <div class="footer-access" data-acesso-painel hidden><strong>Já utiliza o WorkFlow?</strong><a class="text-link" data-link-painel>Entrar no sistema ↗</a></div>
     </div>
+    <div class="container footer-bottom"><p>© <span id="ano-atual">2026</span> WorkFlow. Todos os direitos reservados.</p><a href="#inicio">Voltar ao topo ↑</a></div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

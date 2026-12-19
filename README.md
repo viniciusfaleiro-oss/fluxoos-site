@@ -1,0 +1,65 @@
+# WorkFlow — site institucional
+
+Site estático (HTML, CSS e JavaScript). Mantém a hospedagem atual no Vercel e a integração, por link, com o sistema no Render. Não exige npm, compilação ou alterações no banco de dados.
+
+## Atualização do repositório
+
+1. Abra o repositório `fluxoos-site` em um Codespace ou no VS Code local.
+2. Faça uma cópia de segurança ou confirme que o código atual está no Git.
+3. Extraia o ZIP e copie **o conteúdo** para a raiz do repositório: `index.html`, `style.css`, `script.js`, `config.js`, `assets/` e, se quiser, este README.
+4. Abra `index.html` no navegador para visualizar. Também é possível servir com `python3 -m http.server 8000`.
+5. Confira o número comercial e a URL do painel em `config.js`. O número foi mantido do site original.
+6. Teste a navegação, o botão Entrar, o WhatsApp e o formulário. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
+7. Faça o commit e o push após confirmar o visual e os dados comerciais. O Vercel poderá atualizar conforme a configuração de deploy já existente.
+
+## Inserir vídeo de demonstração
+
+Coloque o vídeo do Arthur, por exemplo `assets/demonstracao.mp4`, e edite `config.js`:
+```js
+video: "assets/demonstracao.mp4",
+videoPoster: "", // ou "assets/capa-video.webp"
+```
+O vídeo aparece na seção Como funciona, com controles nativos e sem reprodução automática. Use MP4/H.264 ou WebM compatível com navegador e tamanho adequado. Enquanto não houver vídeo configurado, a seção contém apenas uma chamada para solicitar demonstração.
+
+## Adicionar capturas e fotos reais
+
+Salve imagens de demonstração com dados fictícios (ou autorizados) na pasta `assets/`. Configure os caminhos no objeto `capturas`, em `config.js`, para substituir os exemplos ilustrativos de cada módulo. Por exemplo:
+```js
+capturas: {
+  os: "assets/tela-os.webp",
+  clientes: "assets/tela-clientes.webp",
+  estoque: "assets/tela-estoque.webp",
+  acompanhamento: "assets/tela-acompanhamento.webp"
+}
+```
+
+As fotos adicionais podem ser adicionadas na galeria de demonstração:
+```js
+fotos: [
+  { src: "assets/atendimento.webp", alt: "Descrição da foto", legenda: "Legenda opcional" }
+]
+```
+
+Sem os arquivos configurados, a galeria e o vídeo ficam ocultos. Os exemplos visuais são representações ilustrativas, não capturas reais nem contas de acesso.
+
+## Decisões comerciais
+
+O site apresenta um único produto com duas periodicidades: R$ 149,99 por mês ou R$ 1.499,99 por ano. A economia anual é R$ 299,89 comparada a 12 mensalidades. Até a integração de pagamentos estar pronta, os botões preenchem a periodicidade no formulário e direcionam a solicitação ao WhatsApp. Não há cobrança automática, período de teste ou condições de fidelidade anunciados. Os recursos descritos correspondem aos módulos desenvolvidos até 18/12/2026; não há promessa de ferramentas futuras específicas.
+
+A logo e o ícone foram recortados da prancha enviada, mantendo a arte original. A logo do aplicativo no Render não foi alterada nesta etapa.
+
+
+## Preparação para pagamento com Asaas
+
+`config.checkoutPage` deve permanecer vazio até existir uma tela de inscrição e contratação no backend, com acesso restrito às empresas pagantes. Quando habilitado, o link deve apontar à mesma origem HTTPS do painel e recebe apenas a escolha `plano=MENSAL` ou `plano=ANUAL`. O backend deve validar essa escolha e definir o valor do plano por uma tabela de preços própria (em centavos: 14999 e 149999), sem confiar no valor que vier do navegador.
+
+O próximo trabalho é no repositório fluxoos-sistema:
+- Cadastro de empresas pendentes, metadados da assinatura e vigência, com controle central de autorização nas APIs e no fluxo de eventos. Preservar contas de teste sob regras explicitamente definidas.
+- Integração inicial com a conta Sandbox do Asaas, usando chaves apenas no servidor; criação de cliente e checkout/assinatura com periodicidade mensal ou anual.
+- Webhook autenticado, persistido e idempotente; verificar os dados do pagamento no Asaas, sua correspondência à empresa/plano/valor e o evento de recebimento/confirmado acordado, antes de conceder acesso.
+- Renovação, expiração, cancelamento, inadimplência, estorno, chargeback, recuperação e testes com empresas diferentes.
+- A página de retorno de checkout não autoriza acesso por si só.
+
+Referências oficiais: https://docs.asaas.com/docs/sandbox, https://docs.asaas.com/docs/checkout-com-assinatura-recorrente, https://docs.asaas.com/docs/payment-events, https://docs.asaas.com/docs/como-implementar-idempotencia-em-webhooks, https://docs.asaas.com/docs/sobre-os-webhooks.
+
+O link Entrar continua público para os clientes cadastrados. O controle de acesso pago precisa ser feito pelo backend; essa alteração de site não ativa esse controle.
