@@ -22,7 +22,7 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/icone-96.png">
   <link rel="apple-touch-icon" href="/assets/icone-180.png">
   <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WorkFlow", "applicationCategory": "BusinessApplication", "operatingSystem": "Navegador de internet", "url": "https://www.useworkflow.com.br/", "description": "Ordens de serviço, estoque, vendas, caixa e comissões em um só lugar. O cliente acompanha e aprova pelo celular. Planos a partir de R$ 59,90 por mês.", "inLanguage": "pt-BR", "offers": [{"@type": "Offer", "name": "Essencial mensal", "price": "59.90", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Essencial anual", "price": "599.00", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Profissional mensal", "price": "109.90", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Profissional anual", "price": "999.00", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Equipe mensal", "price": "149.99", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Equipe anual", "price": "1499.99", "priceCurrency": "BRL"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "WorkFlow em 50 segundos", "description": "Apresentação do WorkFlow: ordens de serviço, clientes, estoque, financeiro, equipe e acompanhamento pelo cliente.", "thumbnailUrl": "https://www.useworkflow.com.br/assets/og-inicio.jpg", "uploadDate": "2026-12-29T00:00:00-03:00", "duration": "PT50S", "contentUrl": "https://www.useworkflow.com.br/assets/demonstracao.mp4"}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "WorkFlow", "applicationCategory": "BusinessApplication", "operatingSystem": "Navegador de internet", "url": "https://www.useworkflow.com.br/", "description": "Ordens de serviço, estoque, vendas, caixa e comissões em um só lugar. O cliente acompanha e aprova pelo celular. Planos a partir de R$ 59,90 por mês.", "inLanguage": "pt-BR", "offers": [{"@type": "Offer", "name": "Essencial mensal", "price": "59.90", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Essencial anual", "price": "599.00", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Profissional mensal", "price": "109.90", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Profissional anual", "price": "999.00", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Equipe mensal", "price": "149.99", "priceCurrency": "BRL"}, {"@type": "Offer", "name": "Equipe anual", "price": "1499.99", "priceCurrency": "BRL"}]}, {"@context": "https://schema.org", "@type": "VideoObject", "name": "WorkFlow: apresentação do sistema", "description": "Apresentação do WorkFlow: ordens de serviço, clientes, estoque, vendas, gastos, lucro ou prejuízo, caixa, equipe e acompanhamento pelo cliente.", "thumbnailUrl": "https://www.useworkflow.com.br/assets/og-inicio.jpg", "uploadDate": "2026-12-29T00:00:00-03:00", "duration": "PT1M20S", "contentUrl": "https://www.useworkflow.com.br/assets/apresentacao.mp4"}]</script>
   <script src="/config.js" defer></script>
   <script src="/script.js" defer></script>
   <script src="/medicao.js" defer></script>
@@ -57,10 +57,10 @@
         <div class="hero-copy">
           <p class="eyebrow"><span class="status-dot"></span> Para empresas que prestam serviços</p>
           <h1>Do orçamento à entrega, <span>tudo sob controle.</span></h1>
-          <p class="intro">O WorkFlow conecta clientes, equipamentos, ordens de serviço, estoque, vendas e caixa em uma única plataforma. Organize sua operação e ofereça um atendimento mais profissional.</p>
+          <p class="intro">O WorkFlow conecta clientes, equipamentos, ordens de serviço, estoque, vendas, gastos e caixa em uma única plataforma. Organize sua operação e ofereça um atendimento mais profissional.</p>
           <div class="hero-actions">
             <a class="btn btn-primary btn-lg" href="#contato">Quero conhecer o WorkFlow <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline btn-lg" href="#video" data-tocar-video><span aria-hidden="true">▶</span> Ver em 50 segundos</a>
+            <a class="btn btn-outline btn-lg" href="#video" data-tocar-video><span aria-hidden="true">▶</span> Assistir ao vídeo</a>
           </div>
           <ul class="hero-benefits">
             <li>Sem instalar programas</li><li>Acesse pelo navegador</li><li>Cliente acompanha pelo link</li>
@@ -78,6 +78,7 @@
                 <div class="app-menu">♙ &nbsp; Clientes</div>
                 <div class="app-menu">▣ &nbsp; Equipamentos</div>
                 <div class="app-menu">▧ &nbsp; Estoque</div>
+                <div class="app-menu">⇩ &nbsp; Gastos</div>
                 <div class="app-menu">$ &nbsp; Financeiro</div>
                 <div class="app-menu">▥ &nbsp; Caixa</div>
                 <div class="app-menu">% &nbsp; Comissões</div>
@@ -125,14 +126,14 @@
 
     <section class="section video-section" id="video" aria-labelledby="video-titulo">
       <div class="container">
-        <div class="section-heading centered"><h2 id="video-titulo">Veja o WorkFlow em 50 segundos.</h2><p>Da entrada do equipamento à aprovação do cliente pelo celular. As telas são do sistema real, com dados fictícios.</p></div>
+        <div class="section-heading centered"><h2 id="video-titulo">Veja o WorkFlow por dentro.</h2><p>Em 1 minuto e 20 segundos: da entrada do equipamento ao lucro do mês. As telas são do sistema real, com dados fictícios.</p></div>
         <div class="player">
-          <video id="video-demonstracao" controls playsinline preload="none" poster="/assets/demonstracao-capa.webp" width="1920" height="1080" aria-label="Vídeo de apresentação do WorkFlow, 50 segundos">
-            <source src="/assets/demonstracao-720.mp4" type="video/mp4" media="(max-width: 780px)">
-            <source src="/assets/demonstracao.mp4" type="video/mp4">
-            Seu navegador não reproduz vídeos. <a href="/assets/demonstracao-720.mp4">Baixe o vídeo</a>.
+          <video id="video-demonstracao" controls playsinline preload="none" poster="/assets/apresentacao-capa.webp" width="1920" height="1080" aria-label="Vídeo de apresentação do WorkFlow, 1 minuto e 20 segundos">
+            <source src="/assets/apresentacao-720.mp4" type="video/mp4" media="(max-width: 780px)">
+            <source src="/assets/apresentacao.mp4" type="video/mp4">
+            Seu navegador não reproduz vídeos. <a href="/assets/apresentacao-720.mp4">Baixe o vídeo</a>.
           </video>
-          <button type="button" class="player-botao" id="tocar-video" data-tocar-video aria-label="Assistir ao vídeo de 50 segundos"><span aria-hidden="true">▶</span></button>
+          <button type="button" class="player-botao" id="tocar-video" data-tocar-video aria-label="Assistir ao vídeo de 1 minuto e 20 segundos"><span aria-hidden="true">▶</span></button>
         </div>
         <p class="video-chamada"><a class="btn btn-primary btn-lg" href="#contato">Quero organizar minha empresa <span aria-hidden="true">→</span></a></p>
       </div>
@@ -196,7 +197,7 @@
           <button type="button" role="tab" id="tab-clientes" aria-selected="false" aria-controls="panel-clientes" data-module="clientes" tabindex="-1">Clientes e equipamentos</button>
           <button type="button" role="tab" id="tab-avisos" aria-selected="false" aria-controls="panel-avisos" data-module="avisos" tabindex="-1">Avisos e garantia</button>
           <button type="button" role="tab" id="tab-acompanhamento" aria-selected="false" aria-controls="panel-acompanhamento" data-module="acompanhamento" tabindex="-1">Link do cliente</button>
-          <button type="button" role="tab" id="tab-estoque" aria-selected="false" aria-controls="panel-estoque" data-module="estoque" tabindex="-1">Estoque e compras</button>
+          <button type="button" role="tab" id="tab-estoque" aria-selected="false" aria-controls="panel-estoque" data-module="estoque" tabindex="-1">Estoque e peças</button>
           <button type="button" role="tab" id="tab-vendas" aria-selected="false" aria-controls="panel-vendas" data-module="vendas" tabindex="-1">Vendas e Pix</button>
           <button type="button" role="tab" id="tab-caixa" aria-selected="false" aria-controls="panel-caixa" data-module="caixa" tabindex="-1">Financeiro e caixa</button>
           <button type="button" role="tab" id="tab-equipe" aria-selected="false" aria-controls="panel-equipe" data-module="equipe" tabindex="-1">Equipe e comissões</button>
@@ -271,7 +272,7 @@
           <div class="product-copy">
             <h3>Controle as peças que movem sua operação.</h3>
             <p>Tenha uma visão do saldo e do valor do estoque, com registro das entradas e saídas.</p>
-            <ul class="feature-list"><li>Preços de custo e venda, saldo e estoque mínimo</li><li>Baixa automática nas ordens de serviço e nas vendas</li><li>Compras de fornecedores com entrada no estoque</li><li>Histórico de movimentações e alerta de estoque baixo</li></ul>
+            <ul class="feature-list"><li>Preços de custo e venda, saldo e estoque mínimo</li><li>Baixa automática nas ordens de serviço e nas vendas</li><li>Compra de peças com entrada no estoque e nos gastos</li><li>Histórico de movimentações e alerta de estoque baixo</li></ul>
             <p class="plan-note">Nos planos Profissional e Equipe</p>
             <a class="text-link" href="#contato">Conhecer na demonstração →</a>
           </div>
@@ -301,9 +302,9 @@
         </article>
         <article class="product-panel" id="panel-caixa" role="tabpanel" aria-labelledby="tab-caixa" tabindex="0" hidden>
           <div class="product-copy">
-            <h3>Saiba quanto entrou e confira a gaveta.</h3>
-            <p>Veja o faturamento do dia, da semana e do mês. No fim do expediente, conte a gaveta e feche o caixa.</p>
-            <ul class="feature-list"><li>Total por Pix, crédito, débito e dinheiro</li><li>Troco inicial, retiradas e despesas com motivo</li><li>Diferença calculada e fechamento para imprimir</li><li>Caixa fechado só o proprietário reabre</li></ul>
+            <h3>Saiba quanto entrou, quanto saiu e se deu lucro.</h3>
+            <p>Você escreve o que gastou e vê o faturamento e o lucro ou prejuízo do dia, da semana e do mês. No fim do expediente, conte a gaveta e feche o caixa.</p>
+            <ul class="feature-list"><li>Gastos escritos por você: aluguel, água, luz, peças</li><li>Total por Pix, crédito, débito e dinheiro</li><li>Troco inicial, retiradas e despesas com motivo</li><li>Diferença calculada e fechamento para imprimir</li><li>Caixa fechado só o proprietário reabre</li></ul>
             <p class="plan-note">Nos planos Profissional e Equipe</p>
             <a class="text-link" href="#contato">Conhecer na demonstração →</a>
           </div>
@@ -373,7 +374,7 @@
             <p class="pricing-year-line">ou <strong>R$ 999</strong> por ano</p>
             <p class="pricing-saving">No anual, economize R$ 319,80.</p>
             <p class="plan-more">Tudo do Essencial, mais:</p>
-            <ul class="feature-list"><li>2 usuários, contando você</li><li>Ordens de serviço sem limite</li><li>Estoque, compras e baixa de peças</li><li>Vendas no balcão e Pix com QR Code</li><li>Pagamentos, custos, faturamento e recibos</li><li>Fotos de entrada e fechamento de caixa</li></ul>
+            <ul class="feature-list"><li>2 usuários, contando você</li><li>Ordens de serviço sem limite</li><li>Estoque e baixa de peças</li><li>Vendas no balcão e Pix com QR Code</li><li>Gastos, com lucro ou prejuízo</li><li>Pagamentos, custos, faturamento e recibos</li><li>Fotos de entrada e fechamento de caixa</li></ul>
             <a class="btn btn-primary btn-lg pricing-cta" href="#contato" data-plan="PROFISSIONAL_MENSAL">Quero o Profissional →</a>
           </article>
           <article class="offer-card pricing-card">
@@ -401,9 +402,10 @@
               <tr><th scope="row">Novas ordens de serviço por mês</th><td>45</td><td>Sem limite</td><td>Sem limite</td></tr>
               <tr><th scope="row">Clientes, equipamentos e link do cliente</th><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Aviso no WhatsApp, orçamentos sem resposta e garantia</th><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
-              <tr><th scope="row">Estoque, compras e baixa de peças</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
+              <tr><th scope="row">Estoque e baixa de peças</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Vendas no balcão e Pix</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Pagamentos, custos, faturamento e recibos</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
+              <tr><th scope="row">Gastos, com lucro ou prejuízo</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Fotos de entrada e fechamento de caixa</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Permissões por funcionário</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>
               <tr><th scope="row">Vendas e comissão por funcionário</th><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="nao" aria-hidden="true">—</span><span class="so-leitor">Não</span></td><td><span class="sim" aria-hidden="true">✓</span><span class="so-leitor">Sim</span></td></tr>

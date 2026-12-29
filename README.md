@@ -14,7 +14,7 @@ Site estático (HTML, CSS e JavaScript). Mantém a hospedagem atual no Vercel e 
 
 ## Vídeo de apresentação
 
-Fica logo abaixo do início, em `assets/demonstracao.mp4` (computador) e `assets/demonstracao-720.mp4` (celular), com capa em `assets/demonstracao-capa.webp`. Só é baixado quando a pessoa toca para assistir. Para trocar, substitua os três arquivos com os mesmos nomes (MP4/H.264 com `faststart`) e atualize a duração no texto e nos dados `VideoObject` do `index.html`.
+Fica logo abaixo do início, em `assets/apresentacao.mp4` (computador) e `assets/apresentacao-720.mp4` (celular), com capa em `assets/apresentacao-capa.webp`. Só é baixado quando a pessoa toca para assistir. Para trocar, use três nomes novos em MP4/H.264 com `faststart`: os arquivos de `assets` ficam 7 dias guardados no navegador de quem já visitou, e com o mesmo nome a pessoa continuaria vendo o vídeo antigo. Depois atualize os nomes, a duração no texto e os dados `VideoObject` do `index.html`.
 
 ## Visitas e cookies
 
