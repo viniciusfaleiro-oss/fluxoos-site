@@ -7,8 +7,6 @@ window.WORKFLOW_CONFIG = {
   // Mantenha vazia até cadastro pendente, checkout Asaas e controle de acesso
   // estarem implementados e testados. Nunca coloque chaves de API neste arquivo.
   checkoutPage: "",
-  video: "", // Exemplo: "assets/demonstracao.mp4"
-  videoPoster: "", // Exemplo: "assets/capa-video.webp"
   capturas: {
     os: "", // Exemplo: "assets/ordens-de-servico.webp"
     clientes: "",
