@@ -1,8 +1,8 @@
 "use strict";
 const config = window.WORKFLOW_CONFIG || {};
-const painel = config.painel || "https://painel-fluxoos.onrender.com/painel.html";
+const painel = config.painel || "https://app.useworkflow.com.br/painel.html";
 const numero = String(config.whatsapp || document.getElementById("lead-form")?.dataset.whatsapp || "").replace(/\D/g, "");
-document.querySelectorAll('a[href="https://painel-fluxoos.onrender.com/painel.html"]').forEach(a => a.href = painel);
+document.querySelectorAll('a[href="https://app.useworkflow.com.br/painel.html"]').forEach(a => a.href = painel);
 
 const ano = document.getElementById("ano-atual");
 if (ano) ano.textContent = new Date().getFullYear();
