@@ -2,7 +2,7 @@
 // Use arquivos reais (de demonstração ou autorizados), sem dados de clientes.
 window.WORKFLOW_CONFIG = {
   whatsapp: "5555999005068", // Número comercial mantido do site anterior. Confirme antes de publicar.
-  painel: "https://painel-fluxoos.onrender.com/painel.html",
+  painel: "https://app.useworkflow.com.br/painel.html",
   // URL da futura página de contratação no backend (mesma origem do painel).
   // Mantenha vazia até cadastro pendente, checkout Asaas e controle de acesso
   // estarem implementados e testados. Nunca coloque chaves de API neste arquivo.
