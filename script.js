@@ -124,19 +124,19 @@ form.addEventListener("submit", e => {
   ].join("\n");
   feedback.hidden = false;
   feedback.textContent = "Abrindo o WhatsApp… envie a mensagem para concluir sua solicitação.";
+  document.dispatchEvent(new Event("wf-contato"));
   window.location.assign(urlWhatsApp(mensagem));
 });
 
-// Exibe mídia real somente quando configurada e carregada com sucesso.
-const video = document.getElementById("video-demonstracao");
-const videoWrap = document.getElementById("video-wrap");
-if (config.video) {
-  if (config.videoPoster) video.poster = config.videoPoster;
-  video.addEventListener("loadedmetadata", () => { videoWrap.hidden = false; }, {once:true});
-  video.addEventListener("error", () => { videoWrap.hidden = true; });
-  videoWrap.hidden = false;
-  video.src = config.video;
-}
+// Vídeo: só é baixado quando a pessoa pede para assistir.
+const video = document.getElementById("video-demonstracao"), botaoVideo = document.getElementById("tocar-video");
+video.controls = false; // Antes de tocar, só o botão grande; sem JavaScript, os controles do navegador continuam.
+document.querySelectorAll("[data-tocar-video]").forEach(b => b.addEventListener("click", () => {
+  video.play().catch(() => { video.controls = botaoVideo.hidden = true; }); // Se o navegador recusar, os controles continuam disponíveis.
+}));
+video.addEventListener("play", () => { video.controls = botaoVideo.hidden = true; });
+video.addEventListener("ended", () => { video.load(); video.controls = botaoVideo.hidden = false; });
+// Capturas reais dos módulos, quando configuradas.
 document.querySelectorAll("[data-module-media]").forEach(figura => {
   const modulo = figura.dataset.moduleMedia;
   const src = config.capturas?.[modulo];

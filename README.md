@@ -12,14 +12,17 @@ Site estático (HTML, CSS e JavaScript). Mantém a hospedagem atual no Vercel e 
 6. Teste a navegação, o botão Entrar, o WhatsApp e o formulário. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
 7. Faça o commit e o push após confirmar o visual e os dados comerciais. O Vercel poderá atualizar conforme a configuração de deploy já existente.
 
-## Inserir vídeo de demonstração
+## Vídeo de apresentação
 
-Coloque o vídeo do Arthur, por exemplo `assets/demonstracao.mp4`, e edite `config.js`:
-```js
-video: "assets/demonstracao.mp4",
-videoPoster: "", // ou "assets/capa-video.webp"
-```
-O vídeo aparece na seção Como funciona, com controles nativos e sem reprodução automática. Use MP4/H.264 ou WebM compatível com navegador e tamanho adequado. Enquanto não houver vídeo configurado, a seção contém apenas uma chamada para solicitar demonstração.
+Fica logo abaixo do início, em `assets/demonstracao.mp4` (computador) e `assets/demonstracao-720.mp4` (celular), com capa em `assets/demonstracao-capa.webp`. Só é baixado quando a pessoa toca para assistir. Para trocar, substitua os três arquivos com os mesmos nomes (MP4/H.264 com `faststart`) e atualize a duração no texto e nos dados `VideoObject` do `index.html`.
+
+## Visitas e cookies
+
+`medicao.js` mostra o aviso de cookies e envia as visitas ao sistema, que as exibe no Superadmin. Divulgue links com a origem: `https://www.useworkflow.com.br/?de=instagram`. O funcionamento está explicado para o visitante em `cookies.html`; qualquer mudança no script precisa ser refletida lá.
+
+## Segurança
+
+`vercel.json` define os cabeçalhos. A política não aceita script nem estilo embutido no HTML: use arquivos `.js` e classes no `style.css`. `.vercelignore` impede a publicação deste README.
 
 ## Adicionar capturas e fotos reais
 
@@ -40,7 +43,7 @@ fotos: [
 ]
 ```
 
-Sem os arquivos configurados, a galeria e o vídeo ficam ocultos. Os exemplos visuais são representações ilustrativas, não capturas reais nem contas de acesso.
+Sem os arquivos configurados, a galeria fica oculta. Os exemplos visuais são representações ilustrativas, não capturas reais nem contas de acesso.
 
 ## Decisões comerciais
 
