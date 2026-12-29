@@ -9,7 +9,7 @@ Site estático (HTML, CSS e JavaScript). Mantém a hospedagem atual no Vercel e 
 3. Extraia o ZIP e copie **o conteúdo** para a raiz do repositório: `index.html`, `style.css`, `script.js`, `config.js`, `assets/` e, se quiser, este README.
 4. Abra `index.html` no navegador para visualizar. Também é possível servir com `python3 -m http.server 8000`.
 5. Confira o número comercial e a URL do painel em `config.js`. O número foi mantido do site original.
-6. Teste a navegação, o botão Entrar, o WhatsApp e o formulário. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
+6. Teste a navegação, o WhatsApp e o formulário. Confira se nenhum botão de entrar no sistema aparece. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
 7. Faça o commit e o push após confirmar o visual e os dados comerciais. O Vercel poderá atualizar conforme a configuração de deploy já existente.
 
 ## Vídeo de apresentação
@@ -47,14 +47,14 @@ Sem os arquivos configurados, a galeria fica oculta. Os exemplos visuais são re
 
 ## Decisões comerciais
 
-O site apresenta um único produto com duas periodicidades: R$ 149,99 por mês ou R$ 1.499,99 por ano. A economia anual é R$ 299,89 comparada a 12 mensalidades. Até a integração de pagamentos estar pronta, os botões preenchem a periodicidade no formulário e direcionam a solicitação ao WhatsApp. Não há cobrança automática, período de teste ou condições de fidelidade anunciados. Os recursos descritos correspondem aos módulos desenvolvidos até 18/12/2026; não há promessa de ferramentas futuras específicas.
+O site apresenta três planos, com pagamento mensal ou anual: Essencial (R$ 59,90 ou R$ 599), Profissional (R$ 109,90 ou R$ 999) e Equipe (R$ 149,99 ou R$ 1.499,99). Os preços e limites oficiais ficam em `planos.js`, no repositório fluxoos-sistema; se mudarem lá, mude também `index.html` (cartões, tabela, dúvidas, formulário e dados para o Google) e `script.js`. Até a integração de pagamentos estar pronta, os botões preenchem o plano no formulário e direcionam a solicitação ao WhatsApp. Não há cobrança automática nem fidelidade anunciada. O teste de 7 dias é pedido pelo WhatsApp e liberado à mão no Superadmin. Os recursos descritos correspondem aos módulos desenvolvidos até 29/12/2026; não há promessa de ferramentas futuras específicas.
 
 A logo e o ícone foram recortados da prancha enviada, mantendo a arte original. A logo do aplicativo no Render não foi alterada nesta etapa.
 
 
 ## Preparação para pagamento com Asaas
 
-`config.checkoutPage` deve permanecer vazio até existir uma tela de inscrição e contratação no backend, com acesso restrito às empresas pagantes. Quando habilitado, o link deve apontar à mesma origem HTTPS do painel e recebe apenas a escolha `plano=MENSAL` ou `plano=ANUAL`. O backend deve validar essa escolha e definir o valor do plano por uma tabela de preços própria (em centavos: 14999 e 149999), sem confiar no valor que vier do navegador.
+`config.checkoutPage` deve permanecer vazio até existir uma tela de inscrição e contratação no backend, com acesso restrito às empresas pagantes. Quando habilitado, o link deve apontar à mesma origem HTTPS do painel e recebe apenas a escolha, como `plano=ESSENCIAL_MENSAL` ou `plano=EQUIPE_ANUAL`. O backend deve validar essa escolha e definir o valor pela tabela de `planos.js`, sem confiar no valor que vier do navegador.
 
 O próximo trabalho é no repositório fluxoos-sistema:
 - Cadastro de empresas pendentes, metadados da assinatura e vigência, com controle central de autorização nas APIs e no fluxo de eventos. Preservar contas de teste sob regras explicitamente definidas.
@@ -65,4 +65,4 @@ O próximo trabalho é no repositório fluxoos-sistema:
 
 Referências oficiais: https://docs.asaas.com/docs/sandbox, https://docs.asaas.com/docs/checkout-com-assinatura-recorrente, https://docs.asaas.com/docs/payment-events, https://docs.asaas.com/docs/como-implementar-idempotencia-em-webhooks, https://docs.asaas.com/docs/sobre-os-webhooks.
 
-O link Entrar continua público para os clientes cadastrados. O controle de acesso pago precisa ser feito pelo backend; essa alteração de site não ativa esse controle.
+O site não mostra botão para entrar no sistema: o acesso é informado depois do pagamento. Os links existem no `index.html`, mas ficam ocultos (`data-acesso-painel hidden`); não remova o `hidden`. Ocultar o link não protege nada: quem controla o acesso é o backend.
