@@ -10,8 +10,12 @@ window.WORKFLOW_CONFIG = {
   capturas: {
     os: "", // Exemplo: "assets/ordens-de-servico.webp"
     clientes: "",
+    avisos: "",
+    acompanhamento: "",
     estoque: "",
-    acompanhamento: ""
+    vendas: "",
+    caixa: "",
+    equipe: ""
   },
   fotos: [] // Exemplo: [{src:"assets/foto-empresa.webp", alt:"Descrição da foto", legenda:"..."}]
 };

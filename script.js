@@ -57,9 +57,15 @@ document.querySelectorAll("[data-whatsapp-link]").forEach(a => {
 const form = document.getElementById("lead-form");
 const telefone = document.getElementById("lead-whatsapp");
 const plano = document.getElementById("lead-plano");
+// Os preços repetem os de planos.js, no sistema. Mudou lá, mude aqui e no index.html.
 const opcoesPlano = Object.freeze({
-  MENSAL: "Mensal — R$ 149,99/mês",
-  ANUAL: "Anual — R$ 1.499,99/ano"
+  TESTE: "Teste de 7 dias",
+  ESSENCIAL_MENSAL: "Plano Essencial mensal, R$ 59,90 por mês",
+  ESSENCIAL_ANUAL: "Plano Essencial anual, R$ 599 por ano",
+  PROFISSIONAL_MENSAL: "Plano Profissional mensal, R$ 109,90 por mês",
+  PROFISSIONAL_ANUAL: "Plano Profissional anual, R$ 999 por ano",
+  EQUIPE_MENSAL: "Plano Equipe mensal, R$ 149,99 por mês",
+  EQUIPE_ANUAL: "Plano Equipe anual, R$ 1.499,99 por ano"
 });
 
 // Hoje os botões encaminham a solicitação para o formulário comercial.
@@ -77,7 +83,7 @@ if (config.checkoutPage) {
 document.querySelectorAll("[data-plan]").forEach(link => {
   const chave = link.dataset.plan;
   if (!Object.hasOwn(opcoesPlano, chave)) return;
-  if (checkoutPage) {
+  if (checkoutPage && chave !== "TESTE") {
     const destino = new URL(checkoutPage.href);
     destino.searchParams.set("plano", chave);
     link.href = destino.href;
@@ -114,9 +120,7 @@ form.addEventListener("submit", e => {
     return;
   }
   const mensagem = [
-    chavePlano && Object.hasOwn(opcoesPlano, chavePlano)
-      ? "Olá! Vi o site do WorkFlow e gostaria de solicitar a contratação."
-      : "Olá! Vi o site do WorkFlow e gostaria de solicitar uma demonstração.",
+    "Olá! Vi o site do WorkFlow e gostaria de " + (chavePlano === "TESTE" ? "pedir um teste de 7 dias." : interesse === "Demonstração" ? "solicitar uma demonstração." : "solicitar a contratação."),
     "Interesse: " + interesse,
     "Nome: " + nome,
     "Empresa: " + empresa,
@@ -142,7 +146,7 @@ document.querySelectorAll("[data-module-media]").forEach(figura => {
   const src = config.capturas?.[modulo];
   if (!src) return;
   const img = new Image();
-  img.alt = "Tela de demonstração do módulo " + ({os:"Ordens de serviço", clientes:"Clientes e equipamentos", estoque:"Estoque", acompanhamento:"Acompanhamento do cliente"}[modulo] || modulo);
+  img.alt = "Tela de demonstração do módulo " + (document.getElementById("tab-" + modulo)?.textContent || modulo);
   img.className = "real-screenshot";
   img.addEventListener("load", () => {
     const legenda = document.createElement("figcaption");
