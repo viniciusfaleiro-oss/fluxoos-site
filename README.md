@@ -9,7 +9,7 @@ Site estático (HTML, CSS e JavaScript). Mantém a hospedagem atual no Vercel e 
 3. Extraia o ZIP e copie **o conteúdo** para a raiz do repositório: `index.html`, `style.css`, `script.js`, `config.js`, `assets/` e, se quiser, este README.
 4. Abra `index.html` no navegador para visualizar. Também é possível servir com `python3 -m http.server 8000`.
 5. Confira o número comercial e a URL do painel em `config.js`. O número foi mantido do site original.
-6. Teste a navegação, o botão Entrar, o WhatsApp e o formulário. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
+6. Teste a navegação, o WhatsApp e o formulário. Confira se nenhum botão de entrar no sistema aparece. O formulário monta uma mensagem e abre o WhatsApp; ele não cria uma conta nem armazena um lead no site.
 7. Faça o commit e o push após confirmar o visual e os dados comerciais. O Vercel poderá atualizar conforme a configuração de deploy já existente.
 
 ## Vídeo de apresentação
@@ -65,4 +65,4 @@ O próximo trabalho é no repositório fluxoos-sistema:
 
 Referências oficiais: https://docs.asaas.com/docs/sandbox, https://docs.asaas.com/docs/checkout-com-assinatura-recorrente, https://docs.asaas.com/docs/payment-events, https://docs.asaas.com/docs/como-implementar-idempotencia-em-webhooks, https://docs.asaas.com/docs/sobre-os-webhooks.
 
-O link Entrar continua público para os clientes cadastrados. O controle de acesso pago precisa ser feito pelo backend; essa alteração de site não ativa esse controle.
+O site não mostra botão para entrar no sistema: o acesso é informado depois do pagamento. Os links existem no `index.html`, mas ficam ocultos (`data-acesso-painel hidden`); não remova o `hidden`. Ocultar o link não protege nada: quem controla o acesso é o backend.
